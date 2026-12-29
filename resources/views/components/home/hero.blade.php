@@ -5,6 +5,16 @@
     Tách biệt 100% giữa Background Artwork, Text/Buttons và 6 Khối Kính 3D Floating Tiles (Glassmorphism).
 --}}
 @php
+    // Hiển thị banner Tết 2027 từ nay đến hết ngày 10/02/2027 (giờ Việt Nam).
+    // Từ 00:00:00 ngày 11/02/2027 trở đi tự động hiển thị lại bộ banner cũ.
+    $showTet2027Banner = \Illuminate\Support\Carbon::now('Asia/Ho_Chi_Minh')
+        ->lessThan(\Illuminate\Support\Carbon::create(2027, 2, 11, 0, 0, 0, 'Asia/Ho_Chi_Minh'));
+@endphp
+
+@if($showTet2027Banner)
+    @include('components.home.hero_tet_2027')
+@else
+@php
     $bannerFile = file_exists(public_path('images/banner1_clean.webp')) ? 'images/banner1_clean.webp' : 'images/banner1_clean.png';
     $bannerVersion = '20261021_' . (file_exists(public_path($bannerFile)) ? filemtime(public_path($bannerFile)) : time());
 @endphp
@@ -1427,3 +1437,4 @@
     </div>
 
 </section>
+@endif
