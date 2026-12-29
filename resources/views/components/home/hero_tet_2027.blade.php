@@ -1178,77 +1178,87 @@
     </div>
 
     {{-- ==================== MOBILE (< 768px) ==================== --}}
-    <div class="md:hidden w-full" style="background: linear-gradient(180deg, #6B0505 0%, #3F0303 100%);">
-        <div class="relative w-full aspect-[1983/793] overflow-hidden bg-[#6B0505]">
-            <div class="grid grid-cols-1 grid-rows-1 w-full h-full">
-                <div x-show="currentSlide === 0" class="col-start-1 row-start-1 w-full h-full">
-                    <img src="{{ webp_asset('images/banner_tet_2027_final.jpg') }}"
-                         alt="Phát triển phần mềm với tư duy chiến lược • Tết 2027"
-                         class="w-full h-full object-cover object-right block"
-                         loading="eager" fetchpriority="high" decoding="async" width="1600" height="639">
-                </div>
-                <div x-show="currentSlide === 1" x-cloak class="col-start-1 row-start-1 w-full h-full">
-                    <img src="{{ webp_asset('images/banner_tet_2027_slide2_red.jpg') }}"
-                         alt="Biến Ý Tưởng Thành Sản Phẩm Thực Tế • Tết 2027"
-                         class="w-full h-full object-cover object-right block"
-                         loading="lazy" decoding="async" width="1983" height="793">
-                </div>
+    <div class="md:hidden w-full" style="background: linear-gradient(180deg, #6B0505 0%, #3F0303 100%); font-family: 'Mulish', sans-serif;">
+        {{-- Khung ảnh banner dùng inline style tránh thiếu class Tailwind ở production --}}
+        <div style="position: relative; width: 100%; aspect-ratio: 1983 / 793; overflow: hidden; background-color: #6B0505;">
+            <div class="tf27-slide" :class="currentSlide === 0 ? 'tf27-slide-active' : ''" :aria-hidden="currentSlide !== 0">
+                <img src="{{ webp_asset('images/banner_tet_2027_final.jpg') }}"
+                     alt="Phát triển phần mềm với tư duy chiến lược • Tết 2027"
+                     style="width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block;"
+                     loading="eager" fetchpriority="high" decoding="async" width="1600" height="639">
+            </div>
+            <div class="tf27-slide" :class="currentSlide === 1 ? 'tf27-slide-active' : ''" :aria-hidden="currentSlide !== 1">
+                <img src="{{ webp_asset('images/banner_tet_2027_slide2_red.jpg') }}"
+                     alt="Biến Ý Tưởng Thành Sản Phẩm Thực Tế • Tết 2027"
+                     style="width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block;"
+                     loading="lazy" decoding="async" width="1983" height="793">
             </div>
 
-            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10 bg-black/35 backdrop-blur-xs px-2 py-1 rounded-full">
-                <button type="button" @click="goToSlide(0)" class="h-1.5 rounded-full transition-all" :class="currentSlide === 0 ? 'w-5 bg-[#fde047]' : 'w-1.5 bg-white/60'" aria-label="Slide 1"></button>
-                <button type="button" @click="goToSlide(1)" class="h-1.5 rounded-full transition-all" :class="currentSlide === 1 ? 'w-5 bg-[#fde047]' : 'w-1.5 bg-white/60'" aria-label="Slide 2"></button>
+            {{-- Chấm chuyển slide mobile (inline style đảm bảo hiển thị đúng màu vàng) --}}
+            <div style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; z-index: 20; background: rgba(28, 4, 4, 0.65); padding: 4px 8px; border-radius: 9999px; border: 1px solid rgba(253, 224, 71, 0.3);">
+                <button type="button" @click="goToSlide(0)" aria-label="Slide 1"
+                        style="height: 6px; border-radius: 9999px; border: none; padding: 0; transition: all 0.3s ease;"
+                        :style="currentSlide === 0 ? 'width: 22px; background: #fde047;' : 'width: 6px; background: rgba(255,255,255,0.6);'"></button>
+                <button type="button" @click="goToSlide(1)" aria-label="Slide 2"
+                        style="height: 6px; border-radius: 9999px; border: none; padding: 0; transition: all 0.3s ease;"
+                        :style="currentSlide === 1 ? 'width: 22px; background: #fde047;' : 'width: 6px; background: rgba(255,255,255,0.6);'"></button>
             </div>
         </div>
 
-        <div class="px-4 py-5 space-y-3 border-t border-yellow-300/25">
-            <div class="grid grid-cols-1 grid-rows-1">
-                <div x-show="currentSlide === 0" class="col-start-1 row-start-1 space-y-2">
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-yellow-300/50">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#fde047]"></span>
-                        <span class="font-bold text-[10px] text-[#fef08a] uppercase tracking-wider">Phát triển phần mềm &amp; giải pháp số</span>
-                    </div>
-                    <h2 class="text-2xl font-black text-white leading-snug m-0">
-                        Phát triển phần mềm
-                        <span class="block text-[#FDE047] mt-0.5">với tư duy chiến lược</span>
-                    </h2>
-                    <p class="text-xs text-amber-50/90 leading-relaxed m-0">
-                        Thiết kế và xây dựng website, Web App cùng hệ thống quản trị theo nhu cầu thực tế, giúp doanh nghiệp số hóa quy trình và kiểm soát hoạt động hiệu quả hơn.
-                    </p>
-                    <p class="text-[11px] font-bold italic text-[#fde047] border-l-2 border-[#fde047] pl-2.5 m-0">
-                        Xuân 2027 — Kính chúc Quý khách hàng &amp; Đối tác An khang, Thịnh vượng!
-                    </p>
+        {{-- Viền chỉ vàng mảnh ngăn ảnh và nội dung --}}
+        <div style="height: 2px; background: linear-gradient(90deg, rgba(253,224,71,0.1) 0%, rgba(253,224,71,0.8) 50%, rgba(253,224,71,0.1) 100%);"></div>
+
+        <div style="padding: 18px 16px 20px;">
+            <div x-show="currentSlide === 0" style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(253, 224, 71, 0.65); align-self: flex-start;">
+                    <span style="width: 6px; height: 6px; border-radius: 9999px; background: #fde047; flex-shrink: 0; box-shadow: 0 0 6px #fde047;"></span>
+                    <span style="font-size: 10px; font-weight: 800; color: #fef08a; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2;">&lt;/&gt; Phát triển phần mềm &amp; giải pháp số</span>
                 </div>
 
-                <div x-show="currentSlide === 1" x-cloak class="col-start-1 row-start-1 space-y-2">
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-yellow-300/50">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#fde047]"></span>
-                        <span class="font-bold text-[10px] text-[#fef08a] uppercase tracking-wider">Lập trình • Phát triển phần mềm • Ứng dụng</span>
-                    </div>
-                    <h2 class="text-2xl font-black text-white leading-snug m-0">
-                        Biến Ý Tưởng Thành
-                        <span class="block text-[#FDE047] mt-0.5">Sản Phẩm Thực Tế</span>
-                    </h2>
-                    <p class="text-xs text-amber-50/90 leading-relaxed m-0">
-                        Chúng tôi cung cấp giải pháp lập trình web, mobile app và hệ thống phần mềm theo yêu cầu, giúp doanh nghiệp tối ưu quy trình, nâng cao hiệu suất và bứt phá trong kỷ nguyên số.
-                    </p>
-                    <p class="text-[11px] font-bold italic text-[#fde047] border-l-2 border-[#fde047] pl-2.5 m-0">
-                        Chúc Mừng Năm Mới 2027 — Vạn sự hanh thông, bứt phá thành công!
-                    </p>
-                </div>
+                <h2 style="margin: 0; font-size: 25px; font-weight: 900; line-height: 1.2; color: #ffffff; letter-spacing: -0.02em;">
+                    Phát triển phần mềm
+                    <span style="display: block; margin-top: 2px; color: #fde047;">với tư duy chiến lược</span>
+                </h2>
+
+                <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(255, 248, 235, 0.92); font-weight: 500;">
+                    Thiết kế và xây dựng website, Web App cùng hệ thống quản trị theo nhu cầu thực tế, giúp doanh nghiệp số hóa quy trình và kiểm soát hoạt động hiệu quả hơn.
+                </p>
+
+                <p style="margin: 0; padding-left: 10px; border-left: 2.5px solid #fde047; font-size: 12px; font-weight: 700; font-style: italic; line-height: 1.45; color: #fef08a;">
+                    Xuân 2027 — Kính chúc Quý khách hàng &amp; Đối tác An khang, Thịnh vượng!
+                </p>
             </div>
 
-            <div class="flex items-center gap-2.5 pt-1">
+            <div x-show="currentSlide === 1" x-cloak style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(253, 224, 71, 0.65); align-self: flex-start;">
+                    <span style="width: 6px; height: 6px; border-radius: 9999px; background: #fde047; flex-shrink: 0; box-shadow: 0 0 6px #fde047;"></span>
+                    <span style="font-size: 10px; font-weight: 800; color: #fef08a; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2;">&lt;/&gt; Lập trình • Phát triển phần mềm • Ứng dụng</span>
+                </div>
+
+                <h2 style="margin: 0; font-size: 25px; font-weight: 900; line-height: 1.2; color: #ffffff; letter-spacing: -0.02em;">
+                    Biến Ý Tưởng Thành
+                    <span style="display: block; margin-top: 2px; color: #fde047;">Sản Phẩm Thực Tế</span>
+                </h2>
+
+                <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(255, 248, 235, 0.92); font-weight: 500;">
+                    Chúng tôi cung cấp giải pháp lập trình web, mobile app và hệ thống phần mềm theo yêu cầu, giúp doanh nghiệp tối ưu quy trình, nâng cao hiệu suất và bứt phá trong kỷ nguyên số.
+                </p>
+
+                <p style="margin: 0; padding-left: 10px; border-left: 2.5px solid #fde047; font-size: 12px; font-weight: 700; font-style: italic; line-height: 1.45; color: #fef08a;">
+                    Chúc Mừng Năm Mới 2027 — Vạn sự hanh thông, bứt phá thành công!
+                </p>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px;">
                 <a href="{{ route('contact') }}"
-                   class="flex-1 py-3 px-4 rounded-xl text-[#450A0A] font-black text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-all text-center"
-                   style="background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%);">
+                   style="flex: 1; padding: 12px 14px; border-radius: 12px; background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 55%, #F59E0B 100%); color: #450A0A; font-weight: 900; font-size: 12.5px; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,0,0,0.3);">
                     <span>Bắt đầu dự án</span>
-                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <svg style="width: 15px; height: 15px; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg>
                 </a>
                 <a href="{{ route('services.index') }}"
-                   class="flex-1 py-3 px-4 rounded-xl bg-white/15 border border-white/60 text-white font-bold text-xs flex items-center justify-center shadow-xs active:scale-95 transition-all text-center">
+                   style="flex: 1; padding: 11px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.65); color: #FFFFFF; font-weight: 700; font-size: 12.5px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
                     <span>Xem giải pháp</span>
                 </a>
             </div>
