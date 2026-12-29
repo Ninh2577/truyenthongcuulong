@@ -1177,10 +1177,13 @@
         </div>
     </div>
 
-    {{-- ==================== MOBILE (< 768px) ==================== --}}
-    <div class="md:hidden w-full" style="background: linear-gradient(180deg, #6B0505 0%, #3F0303 100%); font-family: 'Mulish', sans-serif;">
-        {{-- Khung ảnh banner dùng inline style tránh thiếu class Tailwind ở production --}}
-        <div style="position: relative; width: 100%; aspect-ratio: 1983 / 793; overflow: hidden; background-color: #6B0505;">
+    {{-- ==================== MOBILE (< 768px): CHỈ HIỂN THỊ BANNER ẢNH GỌN SẠCH ==================== --}}
+    <div class="md:hidden w-full" style="position: relative; background-color: #6B0505; overflow: hidden;">
+        {{-- Viền chỉ vàng mảnh trên cùng đồng bộ desktop --}}
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 25; pointer-events: none; background: linear-gradient(90deg, rgba(253,224,71,0.12) 0%, rgba(253,224,71,0.85) 50%, rgba(253,224,71,0.12) 100%);"></div>
+
+        {{-- Cắt khoảng đỏ trống bên trái trên mobile bằng tỷ lệ 16/9 + object-position: right center --}}
+        <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background-color: #6B0505;">
             <div class="tf27-slide" :class="currentSlide === 0 ? 'tf27-slide-active' : ''" :aria-hidden="currentSlide !== 0">
                 <img src="{{ webp_asset('images/banner_tet_2027_final.jpg') }}"
                      alt="Phát triển phần mềm với tư duy chiến lược • Tết 2027"
@@ -1194,74 +1197,26 @@
                      loading="lazy" decoding="async" width="1983" height="793">
             </div>
 
-            {{-- Chấm chuyển slide mobile (inline style đảm bảo hiển thị đúng màu vàng) --}}
-            <div style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; z-index: 20; background: rgba(28, 4, 4, 0.65); padding: 4px 8px; border-radius: 9999px; border: 1px solid rgba(253, 224, 71, 0.3);">
+            {{-- Cánh mai & đào rơi nhẹ trên mobile --}}
+            <div style="position: absolute; inset: 0; pointer-events: none; z-index: 18; overflow: hidden;" aria-hidden="true">
+                <span class="tf27-petal tf27-fall-a" style="left: 14%; width: 12px; height: 12px; animation-duration: 13s; animation-delay: -2s;"><svg><use href="#tf27-mai-petal"/></svg></span>
+                <span class="tf27-petal tf27-fall-b" style="left: 38%; width: 10px; height: 10px; animation-duration: 11s; animation-delay: -6s;"><svg><use href="#tf27-dao-petal"/></svg></span>
+                <span class="tf27-petal tf27-fall-a" style="left: 62%; width: 11px; height: 11px; animation-duration: 14s; animation-delay: -4s;"><svg><use href="#tf27-mai-petal"/></svg></span>
+                <span class="tf27-petal tf27-fall-b" style="left: 84%; width: 10px; height: 10px; animation-duration: 12s; animation-delay: -8s;"><svg><use href="#tf27-dao-petal"/></svg></span>
+            </div>
+
+            {{-- Chấm chuyển slide gọn ở đáy ảnh --}}
+            <div style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; z-index: 25; background: rgba(28, 4, 4, 0.62); padding: 4px 8px; border-radius: 9999px; border: 1px solid rgba(253, 224, 71, 0.3);">
                 <button type="button" @click="goToSlide(0)" aria-label="Slide 1"
-                        style="height: 6px; border-radius: 9999px; border: none; padding: 0; transition: all 0.3s ease;"
-                        :style="currentSlide === 0 ? 'width: 22px; background: #fde047;' : 'width: 6px; background: rgba(255,255,255,0.6);'"></button>
+                        class="tf27-dot" :class="currentSlide === 0 ? 'tf27-dot-active' : 'tf27-dot-inactive'"
+                        style="display: inline-block; height: 5px;"></button>
                 <button type="button" @click="goToSlide(1)" aria-label="Slide 2"
-                        style="height: 6px; border-radius: 9999px; border: none; padding: 0; transition: all 0.3s ease;"
-                        :style="currentSlide === 1 ? 'width: 22px; background: #fde047;' : 'width: 6px; background: rgba(255,255,255,0.6);'"></button>
+                        class="tf27-dot" :class="currentSlide === 1 ? 'tf27-dot-active' : 'tf27-dot-inactive'"
+                        style="display: inline-block; height: 5px;"></button>
             </div>
         </div>
 
-        {{-- Viền chỉ vàng mảnh ngăn ảnh và nội dung --}}
-        <div style="height: 2px; background: linear-gradient(90deg, rgba(253,224,71,0.1) 0%, rgba(253,224,71,0.8) 50%, rgba(253,224,71,0.1) 100%);"></div>
-
-        <div style="padding: 18px 16px 20px;">
-            <div x-show="currentSlide === 0" style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(253, 224, 71, 0.65); align-self: flex-start;">
-                    <span style="width: 6px; height: 6px; border-radius: 9999px; background: #fde047; flex-shrink: 0; box-shadow: 0 0 6px #fde047;"></span>
-                    <span style="font-size: 10px; font-weight: 800; color: #fef08a; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2;">&lt;/&gt; Phát triển phần mềm &amp; giải pháp số</span>
-                </div>
-
-                <h2 style="margin: 0; font-size: 25px; font-weight: 900; line-height: 1.2; color: #ffffff; letter-spacing: -0.02em;">
-                    Phát triển phần mềm
-                    <span style="display: block; margin-top: 2px; color: #fde047;">với tư duy chiến lược</span>
-                </h2>
-
-                <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(255, 248, 235, 0.92); font-weight: 500;">
-                    Thiết kế và xây dựng website, Web App cùng hệ thống quản trị theo nhu cầu thực tế, giúp doanh nghiệp số hóa quy trình và kiểm soát hoạt động hiệu quả hơn.
-                </p>
-
-                <p style="margin: 0; padding-left: 10px; border-left: 2.5px solid #fde047; font-size: 12px; font-weight: 700; font-style: italic; line-height: 1.45; color: #fef08a;">
-                    Xuân 2027 — Kính chúc Quý khách hàng &amp; Đối tác An khang, Thịnh vượng!
-                </p>
-            </div>
-
-            <div x-show="currentSlide === 1" x-cloak style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(253, 224, 71, 0.65); align-self: flex-start;">
-                    <span style="width: 6px; height: 6px; border-radius: 9999px; background: #fde047; flex-shrink: 0; box-shadow: 0 0 6px #fde047;"></span>
-                    <span style="font-size: 10px; font-weight: 800; color: #fef08a; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2;">&lt;/&gt; Lập trình • Phát triển phần mềm • Ứng dụng</span>
-                </div>
-
-                <h2 style="margin: 0; font-size: 25px; font-weight: 900; line-height: 1.2; color: #ffffff; letter-spacing: -0.02em;">
-                    Biến Ý Tưởng Thành
-                    <span style="display: block; margin-top: 2px; color: #fde047;">Sản Phẩm Thực Tế</span>
-                </h2>
-
-                <p style="margin: 0; font-size: 13px; line-height: 1.6; color: rgba(255, 248, 235, 0.92); font-weight: 500;">
-                    Chúng tôi cung cấp giải pháp lập trình web, mobile app và hệ thống phần mềm theo yêu cầu, giúp doanh nghiệp tối ưu quy trình, nâng cao hiệu suất và bứt phá trong kỷ nguyên số.
-                </p>
-
-                <p style="margin: 0; padding-left: 10px; border-left: 2.5px solid #fde047; font-size: 12px; font-weight: 700; font-style: italic; line-height: 1.45; color: #fef08a;">
-                    Chúc Mừng Năm Mới 2027 — Vạn sự hanh thông, bứt phá thành công!
-                </p>
-            </div>
-
-            <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px;">
-                <a href="{{ route('contact') }}"
-                   style="flex: 1; padding: 12px 14px; border-radius: 12px; background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 55%, #F59E0B 100%); color: #450A0A; font-weight: 900; font-size: 12.5px; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,0,0,0.3);">
-                    <span>Bắt đầu dự án</span>
-                    <svg style="width: 15px; height: 15px; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                    </svg>
-                </a>
-                <a href="{{ route('services.index') }}"
-                   style="flex: 1; padding: 11px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.65); color: #FFFFFF; font-weight: 700; font-size: 12.5px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
-                    <span>Xem giải pháp</span>
-                </a>
-            </div>
-        </div>
+        {{-- Viền chỉ vàng mảnh dưới đáy đồng bộ desktop --}}
+        <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 2px; z-index: 25; pointer-events: none; background: linear-gradient(90deg, rgba(253,224,71,0.12) 0%, rgba(253,224,71,0.85) 50%, rgba(253,224,71,0.12) 100%);"></div>
     </div>
 </section>
