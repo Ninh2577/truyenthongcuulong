@@ -122,11 +122,14 @@ class BlogController extends Controller
             return redirect()->route('templates.show', $slug);
         }
 
+        // Tăng lượt xem mà không làm thay đổi updated_at (tránh nhân bản cache bài viết)
+        $post->timestamps = false;
         $post->increment('views');
+        $post->timestamps = true;
 
-        // Lấy Nội dung và Mục lục (TOC) đã format từ Cache (hoặc parse mới)
-        $cacheKey = 'post_editorial_v5_' . $post->id . '_' . $post->updated_at->timestamp;
-        $formattedData = \Illuminate\Support\Facades\Cache::remember($cacheKey, now()->addDays(30), function () use ($post) {
+        // Lấy Nội dung và Mục lục (TOC) đã format từ Cache cố định theo ID bài viết
+        $cacheKey = 'post_editorial_v5_' . $post->id;
+        $formattedData = \Illuminate\Support\Facades\Cache::remember($cacheKey, now()->addDays(7), function () use ($post) {
             return \App\Services\ArticleEditorialFormatter::format($post->content);
         });
 
@@ -221,9 +224,8 @@ class BlogController extends Controller
         }
         $post->save();
 
-        // Xóa cache bài viết nếu có để trang public luôn cập nhật mới nhất
-        $cacheKey = 'post_editorial_v5_' . $post->id . '_' . $post->updated_at->timestamp;
-        \Illuminate\Support\Facades\Cache::forget($cacheKey);
+        // Xóa cache bài viết cố định theo ID để trang public luôn cập nhật mới nhất
+        \Illuminate\Support\Facades\Cache::forget('post_editorial_v5_' . $post->id);
 
         return redirect()->route('blog.resolve', $post->slug)
             ->with('success', 'Đã xuất bản bài viết thành công!');

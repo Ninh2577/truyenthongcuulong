@@ -32,7 +32,6 @@ class Post extends Model
                 'show_cta_form',
                 'show_author_date',
                 'schema_type',
-                'schema_data',
             ])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs()
@@ -66,6 +65,7 @@ class Post extends Model
         });
 
         static::saved(function ($post) {
+            \Illuminate\Support\Facades\Cache::forget('post_editorial_v5_' . $post->id);
             \Illuminate\Support\Facades\Cache::forget('post_editorial_' . $post->id);
             \Illuminate\Support\Facades\Cache::forget('home_page_data');
             \Illuminate\Support\Facades\Cache::forget('template_showcase_metadata');
@@ -73,6 +73,7 @@ class Post extends Model
         });
 
         static::deleted(function ($post) {
+            \Illuminate\Support\Facades\Cache::forget('post_editorial_v5_' . $post->id);
             \Illuminate\Support\Facades\Cache::forget('post_editorial_' . $post->id);
             \Illuminate\Support\Facades\Cache::forget('home_page_data');
             \Illuminate\Support\Facades\Cache::forget('template_showcase_metadata');
